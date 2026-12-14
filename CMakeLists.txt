@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(lvqiu_shibie)
+set(CMAME_CXX_STANDRD 17)
+find_package(OpenCV REQUIRED)
+add_executable(lvqiu_shibie src/main.cpp)
+target_link_libraries(lvqiu_shibie ${OpenCV_LIBS})
