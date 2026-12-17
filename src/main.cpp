@@ -5,7 +5,7 @@
 int main()
 {
     // 设置绿色HSV阈值
-    cv::Scalar lower_green = cv::Scalar(26,29,30);
+    cv::Scalar lower_green = cv::Scalar(25,29,29);
     cv::Scalar upper_green = cv::Scalar(100, 255, 255);
 
     for (int i = 1; i <= 5; i++)
