@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# 自动创建输出文件夹，已存在不报错
+mkdir -p "love icbk"
+
+# 编译所有5份代码
+echo "=== 开始编译 ==="
+g++ huofu1.cpp -o huofu1 `pkg-config --cflags --libs opencv4`
+g++ huofu2.cpp -o huofu2 `pkg-config --cflags --libs opencv4`
+g++ huofu3.cpp -o huofu3 `pkg-config --cflags --libs opencv4`
+g++ huofu4.cpp -o huofu4 `pkg-config --cflags --libs opencv4`
+g++ huofu5.cpp -o huofu5 `pkg-config --cflags --libs opencv4`
+echo "=== 编译完成 ==="
+
+# 依次运行处理5张图，处理完自动移入 love icbk 文件夹
+echo "=== 开始处理图片 ==="
+
+./huofu1
+mv -f hh1/1_result.jpg "love icbk/" 2>/dev/null
+echo "图1处理完成"
+
+./huofu2
+mv -f hh1/2_result.jpg "love icbk/" 2>/dev/null
+echo "图2处理完成"
+
+./huofu3
+mv -f hh1/3_result.jpg "love icbk/" 2>/dev/null
+echo "图3处理完成"
+
+./huofu4
+mv -f hh1/4_result.jpg "love icbk/" 2>/dev/null
+echo "图4处理完成"
+
+./huofu5
+mv -f hh1/5_result.jpg "love icbk/" 2>/dev/null
+echo "图5处理完成"
+
+echo "=== 全部处理完成，结果已存入 love icbk 文件夹 ==="
